@@ -16,17 +16,13 @@ Command Code 提供的订阅分两种：
 
 ## 安装
 
-从 npm 安装（预构建产物，推荐）：
+从本 fork 的 GitHub 安装：
 
 ```sh
-dsh plugin --profile web add @jiesou/dsh-commandcode-go-provider
+dsh plugin --profile desktop add github:zpc7/dsh-commandcode-go-provider
 ```
 
-或从 GitHub 安装：
-
-```sh
-dsh plugin --profile web add github:jiesou/dsh-commandcode-go-provider
-```
+> 原 npm 包 `@jiesou/dsh-commandcode-go-provider` 尚未包含本 fork 的网关版本头/User-Agent 修复和模型目录刷新通知，请使用上面的 fork 地址。
 
 ## 安装之后
 

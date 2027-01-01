@@ -16,17 +16,13 @@ This plugin solves the second case: it streams over `/alpha/generate` through DS
 
 ## Install
 
-From npm (prebuilt, recommended):
+From this fork on GitHub:
 
 ```sh
-dsh plugin --profile web add @jiesou/dsh-commandcode-go-provider
+dsh plugin --profile desktop add github:zpc7/dsh-commandcode-go-provider
 ```
 
-Or from GitHub:
-
-```sh
-dsh plugin --profile web add github:jiesou/dsh-commandcode-go-provider
-```
+> The npm package `@jiesou/dsh-commandcode-go-provider` does not yet include this fork's gateway version/User-Agent fixes or model catalog refresh notification; install from the fork URL above.
 
 ## After installing
 
