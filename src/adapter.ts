@@ -398,6 +398,7 @@ export class CommandCodeGoAdapter extends LlmAdapter {
       'x-cli-environment': 'production',
       'x-co-flag': 'false',
       ...attributionHeaders(),
+      'user-agent': 'cli',
     }
 
     let response: Response
