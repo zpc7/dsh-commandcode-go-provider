@@ -30,10 +30,12 @@ dsh plugin --profile web add github:jiesou/dsh-commandcode-go-provider
 
 ## 安装之后
 
-Command Code 的 API Key 应写入 `~/.dsh/.credentials.yaml`：
+Command Code 的 API Key 应写入 `~/.dsh/.credentials.yaml` 的 `refs` 分节（dsh 0.3+ 只解析 `refs` 与 `records`，写在顶层的键会被忽略）：
 
-```sh
-echo 'COMMANDCODE_API_KEY: [your key, be like user_xxxx]' >> ~/.dsh/.credentials.yaml
+```yaml
+version: 1
+refs:
+  COMMANDCODE_API_KEY: user_xxxx
 ```
 
 模型列表 **无需任何配置** ，插件在启动时从 `/provider/v1/models?view=client` 同步你的 Go 计划包含的模型，连同每个模型的图片输入与 Reasoning Effort 支持。挂载时上游不可达也不挂——目录暂时为空、不会拖垮插件。装完后在 Web 的 Models 页面选择 Command Code Go provider 及模型即可开始对话。

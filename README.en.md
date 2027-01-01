@@ -28,15 +28,15 @@ Or from GitHub:
 dsh plugin --profile web add github:jiesou/dsh-commandcode-go-provider
 ```
 
-Your Command Code API key should be written to `~/.dsh/.credentials.yaml`:
-
-```sh
-echo 'COMMANDCODE_API_KEY: [your key, be like user_xxxx]' >> ~/.dsh/.credentials.yaml
-```
-
 ## After installing
 
-Store your API key through DSH's credentials service (written by the web Models page).
+Store your API key through DSH's credentials service (written by the web Models page). To edit the file directly, the key belongs under the `refs` section of `~/.dsh/.credentials.yaml` (dsh 0.3+ only parses `refs` and `records`; top-level keys are ignored):
+
+```yaml
+version: 1
+refs:
+  COMMANDCODE_API_KEY: user_xxxx
+```
 
 No model config is needed — on startup the plugin syncs the models included in your Go plan from `/provider/v1/models?view=client`, together with each model's image input and Reasoning Effort support. After install, just pick the Command Code Go provider and a model in the web Models page. If the upstream is unreachable at mount the plugin still comes up with an empty catalog — one network blip never takes the model surface down.
 
