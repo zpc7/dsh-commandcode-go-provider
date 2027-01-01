@@ -361,6 +361,9 @@ export function apply(ctx: Context, config: LiveConfig): void {
     }
     if (deepEqualJson(next, scanned)) return
     scanned = next
+    for (const provider of accounts().keys()) {
+      ctx.emit('llm/models-updated', provider)
+    }
     ctx.logger.info('[commandcode-go-provider] synced %d Go model(s): %s', next.length, next.map(m => m.id).join(', '))
   }
 
